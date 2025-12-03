@@ -1,0 +1,464 @@
+/* Variáveis para consistência de cores (Ponto 6) */
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --bg: #f3f4f6;
+    --text: #1f2937;
+    --white: #ffffff;
+    --danger: #ef4444;
+    --success: #10b981;
+    --border: #e5e7eb;
+}
+
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* Organização Hierárquica (Ponto 1) */
+header {
+    background-color: var(--primary);
+    color: #ffffff; 
+    padding: 2rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem; /* Espaçamento adequado (Ponto 5) */
+}
+
+/* Estilo dos Cards */
+.card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    margin-bottom: 1.5rem;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.5rem;
+}
+
+/* Formulário (Ponto 5 - Alinhamento) */
+.input-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.row {
+    display: flex;
+    gap: 1rem;
+}
+
+.row .input-group {
+    flex: 1;
+}
+
+label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+input, select {
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* Botão com Hover (Ponto 3) */
+.btn-add {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--primary);
+    color: #ffffff; /* Força o branco sempre */
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-add:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Tabela e Listagem */
+.header-list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#total-display {
+    font-weight: bold;
+    color: var(--success);
+    font-size: 1.2rem;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background-color: #f9fafb;
+    font-weight: 600;
+}
+
+/* Status Badges */
+.status-pendente {
+    color: #d97706;
+    font-weight: bold;
+}
+.status-pago {
+    color: var(--success);
+    font-weight: bold;
+}
+
+/* --- Botões de Ação na Tabela (Pagar, Desfazer, Excluir) --- */
+
+/* Estilo Base para TODOS os botões da tabela ficarem iguais */
+.btn-check, .btn-undo, .btn-delete {
+    width: 38px;          /* Largura fixa */
+    height: 38px;         /* Altura fixa */
+    border: none;
+    border-radius: 6px;   /* Cantos arredondados */
+    font-size: 1.1rem;    /* Tamanho do emoji */
+    cursor: pointer;
+    display: flex;        /* Para centralizar o emoji */
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s; /* Animação suave */
+    color: #ffffff;       /* Garante que o ícone/texto fique claro */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Efeito ao passar o mouse (levanta um pouco) */
+.btn-check:hover, .btn-undo:hover, .btn-delete:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+}
+
+/* Cores Específicas para cada botão */
+
+/* Botão Pagar (Verde) */
+.btn-check {
+    background-color: var(--success); /* Verde */
+}
+.btn-check:hover {
+    background-color: #059669; /* Verde mais escuro no hover */
+}
+
+/* Botão Desfazer (Amarelo/Laranja) */
+.btn-undo {
+    background-color: #f59e0b; /* Laranja */
+}
+.btn-undo:hover {
+    background-color: #d97706;
+}
+
+/* Botão Excluir (Vermelho) */
+.btn-delete {
+    background-color: var(--danger); /* Vermelho */
+}
+.btn-delete:hover {
+    background-color: #dc2626;
+}
+
+.empty-msg {
+    text-align: center;
+    color: #6b7280;
+    margin-top: 1rem;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+/* Responsividade (Ponto 7) */
+@media (max-width: 600px) {
+    .row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .header-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+
+/* --- CSS DO MODO ESCURO --- */
+
+/* 1. Definindo as cores quando a classe .dark-mode estiver ativa */
+body.dark-mode {
+    --bg: #121212;           /* Fundo principal quase preto */
+    --text: #e0e0e0;         /* Texto claro */
+    --white: #1e1e1e;        /* Cor dos Cards (cinza escuro) */
+    --border: #333333;       /* Bordas mais escuras */
+    --primary: #3b82f6;      /* Azul um pouco mais vibrante para contraste */
+    --primary-dark: #60a5fa;
+}
+
+/* Ajuste específico para o cabeçalho da tabela no modo escuro */
+body.dark-mode th {
+    background-color: #2d2d2d;
+    color: #ffffff;
+}
+
+/* Ajuste para inputs no modo escuro */
+body.dark-mode input, 
+body.dark-mode select {
+    background-color: #2d2d2d;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+/* Correção para o ícone do calendário ficar branco no modo escuro */
+body.dark-mode input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* Inverte a cor (preto vira branco) */
+    cursor: pointer;
+}
+
+/* --- CSS DO BOTÃO TOGGLE (SLIDER) COM ÍCONES INTERNOS --- */
+
+.theme-switch-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+/* O container do switch */
+.theme-switch {
+  display: inline-block;
+  height: 34px; /* Aumentei um pouco a altura */
+  position: relative;
+  width: 64px;  /* Aumentei um pouco a largura */
+}
+
+/* Esconde o checkbox padrão */
+.theme-switch input {
+  display: none;
+}
+
+/* O "trilho" do slider */
+.slider {
+  background-color: #ccc;
+  bottom: 0;
+  cursor: pointer;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transition: .4s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px; /* Espaço para os ícones não colarem na borda */
+}
+
+/* A "bolinha" do slider */
+.slider:before {
+  background-color: #fff;
+  bottom: 4px;
+  content: "";
+  height: 26px; /* Ajustado para a nova altura */
+  left: 4px;
+  position: absolute;
+  transition: .4s;
+  width: 26px; /* Ajustado para a nova largura */
+  z-index: 2; /* Garante que a bolinha fique por cima dos ícones */
+}
+
+/* Deixa o slider Redondo */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* --- Estilo dos Ícones Internos --- */
+.icon-sun, .icon-moon {
+  font-size: 18px; /* Tamanho do ícone */
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: opacity 0.4s, transform 0.4s;
+  z-index: 1; /* Ficam atrás da bolinha */
+}
+
+/* Ícone de Sol (Modo Claro) */
+.icon-sun {
+  left: 8px; /* Posição na esquerda */
+  opacity: 1; /* Visível por padrão */
+  color: #f59e0b; /* Cor amarela para o sol */
+}
+
+/* Ícone de Lua (Modo Escuro) */
+.icon-moon {
+  right: 8px; /* Posição na direita */
+  opacity: 0; /* Invisível por padrão */
+  color: #f3f4f6; /* Cor clara para a lua */
+}
+
+
+/* --- CSS DO BOTÃO TOGGLE (SLIDER) - VERSÃO ÍCONE NA BOLINHA --- */
+
+.theme-switch-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.theme-switch {
+  display: inline-block;
+  height: 34px;
+  position: relative;
+  width: 64px;
+}
+
+.theme-switch input {
+  display: none;
+}
+
+/* O trilho (fundo) */
+.slider {
+  background-color: #ccc; /* Cor do trilho no modo claro */
+  bottom: 0;
+  cursor: pointer;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+/* A bolinha (círculo) */
+.slider:before {
+  background-color: #fff;
+  bottom: 4px;
+  content: "";
+  height: 26px;
+  left: 4px;
+  position: absolute;
+  transition: .4s;
+  width: 26px;
+  border-radius: 50%;
+  z-index: 2; /* Fica abaixo dos ícones, mas acima do trilho */
+}
+
+/* --- Ícones (O Sol e a Lua) --- */
+.icon-sun, .icon-moon {
+  position: absolute;
+  top: 50%;
+  
+  /* MÁGICA DO ALINHAMENTO AQUI: */
+  left: 4px; /* Mesma distância da esquerda que a bolinha tem */
+  width: 26px; /* Mesma largura da bolinha */
+  text-align: center; /* Força o ícone a ficar no meio exato da largura */
+  line-height: 1; /* Garante que a altura da linha não empurre pra baixo */
+  
+  transform: translateY(-50%); 
+  font-size: 16px;
+  transition: all 0.4s;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Estado Inicial (Modo Claro - Sol visível) */
+.icon-sun {
+  opacity: 1;
+  color: #f59e0b;
+}
+
+.icon-moon {
+  opacity: 0;
+  color: #fbbf24;
+}
+
+/* --- ESTADOS QUANDO ATIVADO (Checkado / Modo Escuro) --- */
+
+/* Muda a cor do trilho */
+input:checked + .slider {
+  background-color: #1f2937; 
+}
+
+/* Move a bolinha para a direita */
+input:checked + .slider:before {
+  transform: translateX(30px);
+  background-color: #374151;
+}
+
+/* Move o SOL junto com a bolinha e faz sumir */
+input:checked + .slider .icon-sun {
+  /* Mantém o Y centralizado e adiciona o movimento X */
+  transform: translateY(-50%) translateX(30px) rotate(180deg); 
+  opacity: 0;
+}
+
+/* Move a LUA junto com a bolinha e faz aparecer */
+input:checked + .slider .icon-moon {
+  /* Mantém o Y centralizado e adiciona o movimento X */
+  transform: translateY(-50%) translateX(30px) rotate(0deg); 
+  opacity: 1;
+  color: #e0e7ff;
+}
+
+/* --- Efeito de Clique no Botão --- */
+.btn-add:active {
+    background-color: #0033a0; /* Azul bem escuro */
+    transform: scale(0.98); /* Diminui levemente para dar sensação de clique */
+}
+
+/* --- Estilo do Aviso de Vencido --- */
+.aviso-vencido {
+    color: #ef4444; /* Vermelho alerta */
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: block; /* Força quebra de linha para ficar embaixo da data */
+    margin-top: 2px;
+}
